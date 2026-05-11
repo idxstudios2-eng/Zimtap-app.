@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZimTap Wrapper</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: #fff;
+    }/* Splash screen */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+#continueBtn {
+  background: #ff7a00;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Website wrapper */
+#siteWrapper {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+iframe {
+  width: 100%;
+  height: calc(100vh - 90px);
+  border: none;
+}
+
+/* Permanent bottom bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: #ff7a00;
+  z-index: 999;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+  </style>
+</head>
+<body>  <div id="splash">
+    <button id="continueBtn">Continue</button>
+  </div>  <div id="siteWrapper">
+    <iframe src="https://zim-tap-shield.base44.app"></iframe>
+    <div class="bottom-bar"></div>
+  </div>  <script>
+    document.getElementById('continueBtn').onclick = function () {
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('siteWrapper').style.display = 'block';
+    };
+  </script></body>
+</html>
